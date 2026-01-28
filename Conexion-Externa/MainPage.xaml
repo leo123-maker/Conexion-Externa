@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Conexion_Externa.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="15">
+            <Entry x:Name="txtNombre" Placeholder="Nombre"/>
+            <Entry x:Name="txtEmail" Placeholder="Email"/>
+            <Entry x:Name="txtSalario" Placeholder="Salario"/>
+            <Button Text="Guardar" Clicked="agrego"/>
+
+            <CollectionView x:Name="listado">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <HorizontalStackLayout Spacing="15">
+                            <CheckBox IsChecked="{Binding opcion}"/>
+                            <VerticalStackLayout Spacing="15">
+                                <Label Text="{Binding Nombre}"/>
+                                <Label Text="{Binding Email}"/>
+                                <Label Text="{Binding Salario}"/>
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            <Button Text="Eliminar Seleccionados" Clicked="elimino"/>
+            <Button Text="Actualizar seleccionados" Clicked="actualizo"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
